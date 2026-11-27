@@ -1,0 +1,176 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+@import './tokens.css';
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family:
+      ui-sans-serif,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI Variable Display',
+      'Segoe UI',
+      Helvetica,
+      Arial,
+      sans-serif;
+    font-size: 15.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--divider);
+  }
+
+  a,
+  button,
+  svg {
+    -webkit-user-drag: none;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-family: inherit;
+  }
+}
+
+/* Minimal Notion scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 3px;
+}
+
+*:hover::-webkit-scrollbar-thumb {
+  background: rgba(120, 119, 116, 0.28);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 119, 116, 0.45);
+}
+
+/* Rigid, flat Notion page column */
+.notion-page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 56px 72px;
+  overflow-x: hidden;
+}
+
+@media (max-width: 960px) {
+  .notion-page {
+    padding: 20px 24px 64px;
+  }
+}
+
+.notion-page.full-width {
+  max-width: 100%;
+  padding: 24px 40px 72px;
+}
+
+/* TipTap editor styling */
+.ProseMirror {
+  outline: none;
+  min-height: 56px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ProseMirror p {
+  margin: 0.25rem 0;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--text-tertiary);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.35rem;
+  margin: 0.35rem 0;
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.ProseMirror pre {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--divider);
+  border-radius: 6px;
+  padding: 0.65rem 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.ProseMirror code {
+  background: var(--hover);
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  max-height: 460px;
+  border-radius: 6px;
+  border: 1px solid var(--divider);
+  margin: 0.5rem 0;
+  display: block;
+}
+
+.ProseMirror blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 0.85rem;
+  color: var(--text-secondary);
+  margin: 0.4rem 0;
+}
+
+.notion-math-inline {
+  display: inline-block;
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.notion-math-inline:hover {
+  background: var(--hover);
+}

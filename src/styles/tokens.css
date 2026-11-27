@@ -1,0 +1,59 @@
+:root {
+  --bg: #ffffff;
+  --bg-sidebar: #f7f7f5;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --text: #111111;
+  --text-secondary: #666666;
+  --text-tertiary: #9b9b9b;
+  --divider: rgba(0, 0, 0, 0.09);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --hover: rgba(0, 0, 0, 0.045);
+  --active: rgba(0, 0, 0, 0.08);
+  --accent: #111111;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(0, 0, 0, 0.07);
+  --danger: #111111;
+  --danger-soft: rgba(0, 0, 0, 0.06);
+  --success: #111111;
+  --success-soft: rgba(0, 0, 0, 0.06);
+  --warning: #444444;
+  --warning-soft: rgba(0, 0, 0, 0.06);
+  --shadow-popover:
+    0 0 0 1px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Monochrome tag surface */
+  --tag-bg: #efefef;
+  --tag-fg: #222222;
+}
+
+.dark {
+  --bg: #161616;
+  --bg-sidebar: #1d1d1d;
+  --bg-elevated: #222222;
+  --bg-card: #1b1b1b;
+  --text: #ededed;
+  --text-secondary: #9a9a9a;
+  --text-tertiary: #636363;
+  --divider: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --hover: rgba(255, 255, 255, 0.06);
+  --active: rgba(255, 255, 255, 0.11);
+  --accent: #ededed;
+  --accent-fg: #111111;
+  --accent-soft: rgba(255, 255, 255, 0.1);
+  --danger: #ededed;
+  --danger-soft: rgba(255, 255, 255, 0.08);
+  --success: #ededed;
+  --success-soft: rgba(255, 255, 255, 0.08);
+  --warning: #b5b5b5;
+  --warning-soft: rgba(255, 255, 255, 0.08);
+  --shadow-popover:
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 6px 18px rgba(0, 0, 0, 0.45);
+
+  /* Monochrome tag surface (dark) */
+  --tag-bg: #2a2a2a;
+  --tag-fg: #e5e5e5;
+}

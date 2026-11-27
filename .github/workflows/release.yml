@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag name (e.g. v0.2.0)'
+        required: true
+        default: 'v0.2.0'
+        type: string
+
+jobs:
+  publish-tauri:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: '--target universal-apple-darwin'
+            rustflags: '--remap-path-prefix=${{ github.workspace }}=/workspace --remap-path-prefix=${{ env.HOME }}=/home'
+          - platform: windows-latest
+            args: ''
+            rustflags: '--remap-path-prefix=${{ github.workspace }}=/workspace --remap-path-prefix=${{ env.USERPROFILE }}=/home'
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Tauri bundle
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUSTFLAGS: ${{ matrix.rustflags }}
+        with:
+          tagName: ${{ inputs.tag || github.ref_name }}
+          releaseName: 'Tracker ${{ inputs.tag || github.ref_name }}'
+          releaseBody: 'Native macOS (.dmg) and Windows (.msi / .exe) builds of Tracker.'
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}

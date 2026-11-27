@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-ssr/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# OS & Editor
+.DS_Store
+*.local
+.env
+.env.*
+
+# Databases & local backups/bundles
+*.db
+*.db-wal
+*.db-shm
+*.zip
+*.csv
+*.dmg
+*.msi
+*.exe
+*.app
+
+# Test outputs
+playwright-report/
+test-results/
+coverage/
